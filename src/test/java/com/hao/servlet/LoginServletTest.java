@@ -35,7 +35,7 @@ class LoginServletTest {
 
     @Test
     void doGet_logoutRedirectsToIndexAndRemovesUserFromSession() throws Exception {
-        System.out.println("Running LoginServletTest.doGet_logoutRedirectsToIndexAndRemovesUserFromSession");
+        System.out.println("[TEST] TC004 - doGet_logoutRedirectsToIndexAndRemovesUserFromSession: logout -> xóa session user và redirect /index.");
         HttpServletRequest request = mock(HttpServletRequest.class);
         HttpServletResponse response = mock(HttpServletResponse.class);
         HttpSession session = mock(HttpSession.class);
@@ -48,12 +48,12 @@ class LoginServletTest {
 
         verify(session).removeAttribute("user");
         verify(response).sendRedirect("/app/index");
-        System.out.println("Logout flow passed: session cleared and redirected to /app/index");
+        System.out.println("[OK] TC004 -> session cleared, redirected to /app/index.");
     }
 
     @Test
     void doGet_registerForwardsToRegisterView() throws Exception {
-        System.out.println("Running LoginServletTest.doGet_registerForwardsToRegisterView");
+        System.out.println("[TEST] TC005 - doGet_registerForwardsToRegisterView: register -> forward trang đăng ký.");
         HttpServletRequest request = mock(HttpServletRequest.class);
         HttpServletResponse response = mock(HttpServletResponse.class);
         RequestDispatcher dispatcher = mock(RequestDispatcher.class);
@@ -66,12 +66,12 @@ class LoginServletTest {
 
         verify(request).setAttribute("view", "/views/customer/register.jsp");
         verify(dispatcher).forward(request, response);
-        System.out.println("Register GET flow passed: forwarded to register view");
+        System.out.println("[OK] TC005 -> forwarded to register view.");
     }
 
     @Test
     void doPost_loginSuccessSetsSessionAndRedirects() throws Exception {
-        System.out.println("Running LoginServletTest.doPost_loginSuccessSetsSessionAndRedirects");
+        System.out.println("[TEST] TC001 - doPost_loginSuccessSetsSessionAndRedirects: login thành công -> set session user và redirect.");
         HttpServletRequest request = mock(HttpServletRequest.class);
         HttpServletResponse response = mock(HttpServletResponse.class);
         HttpSession session = mock(HttpSession.class);
@@ -92,12 +92,12 @@ class LoginServletTest {
 
         verify(session).setAttribute("user", user);
         verify(response).sendRedirect("/app/index");
-        System.out.println("Login success flow passed: user stored in session and redirected to /app/index");
+        System.out.println("[OK] TC001 -> user stored in session and redirected to /app/index.");
     }
 
     @Test
     void doPost_loginInvalidForwardsToLoginViewWithError() throws Exception {
-        System.out.println("Running LoginServletTest.doPost_loginInvalidForwardsToLoginViewWithError");
+        System.out.println("[TEST] TC002 - doPost_loginInvalidForwardsToLoginViewWithError: login sai -> forward login và set error.");
         HttpServletRequest request = mock(HttpServletRequest.class);
         HttpServletResponse response = mock(HttpServletResponse.class);
         RequestDispatcher dispatcher = mock(RequestDispatcher.class);
@@ -115,12 +115,12 @@ class LoginServletTest {
         verify(request).setAttribute("error", "Tài khoản không tồn tại!");
         verify(request).setAttribute("view", "/views/customer/login.jsp");
         verify(dispatcher).forward(request, response);
-        System.out.println("Login invalid flow passed: error set and login view forwarded");
+        System.out.println("[OK] TC002 -> error set and login view forwarded.");
     }
 
     @Test
     void doPost_registerSuccessCreatesUserAndRedirects() throws Exception {
-        System.out.println("Running LoginServletTest.doPost_registerSuccessCreatesUserAndRedirects");
+        System.out.println("[TEST] TC006 - doPost_registerSuccessCreatesUserAndRedirects: register thành công -> tạo user và redirect login.");
         HttpServletRequest request = mock(HttpServletRequest.class);
         HttpServletResponse response = mock(HttpServletResponse.class);
 
@@ -138,6 +138,6 @@ class LoginServletTest {
         verify(userDAO).create(any(User.class));
         verify(response).sendRedirect(eq("/app/login?message=" + java.net.URLEncoder.encode(
                 "Đăng ký thành công, vui lòng đăng nhập.", java.nio.charset.StandardCharsets.UTF_8)));
-        System.out.println("Register success flow passed: user created and redirected to login");
+        System.out.println("[OK] TC006 -> user created and redirected to login.");
     }
 }

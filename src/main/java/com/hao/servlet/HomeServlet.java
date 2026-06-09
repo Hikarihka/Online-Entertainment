@@ -28,6 +28,14 @@ public class HomeServlet extends HttpServlet {
     private VideoDAO videoDAO = new VideoDAOImpl();
     private FavoriteDAO favoriteDAO = new FavoriteDAOImpl();
 
+    public void setVideoDAO(VideoDAO videoDAO) {
+        this.videoDAO = videoDAO;
+    }
+
+    public void setFavoriteDAO(FavoriteDAO favoriteDAO) {
+        this.favoriteDAO = favoriteDAO;
+    }
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String path = req.getServletPath();

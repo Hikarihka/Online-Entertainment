@@ -29,9 +29,21 @@ public class AdminDashboardServlet extends HttpServlet {
     private static final String SORT_BY_FAVORITES = "favorites";
     private static final String SORT_BY_VIEWS = "views";
 
-    private final VideoDAO videoDAO = new VideoDAOImpl();
-    private final FavoriteDAO favoriteDAO = new FavoriteDAOImpl();
-    private final ShareDAO shareDAO = new ShareDAOImpl();
+    private VideoDAO videoDAO = new VideoDAOImpl();
+    private FavoriteDAO favoriteDAO = new FavoriteDAOImpl();
+    private ShareDAO shareDAO = new ShareDAOImpl();
+
+    public void setVideoDAO(VideoDAO videoDAO) {
+        this.videoDAO = videoDAO;
+    }
+
+    public void setFavoriteDAO(FavoriteDAO favoriteDAO) {
+        this.favoriteDAO = favoriteDAO;
+    }
+
+    public void setShareDAO(ShareDAO shareDAO) {
+        this.shareDAO = shareDAO;
+    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

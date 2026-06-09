@@ -22,8 +22,16 @@ import java.util.Map;
 
 @WebServlet("/favorites")
 public class FavoriteServlet extends HttpServlet {
-    private final FavoriteDAO favoriteDAO = new FavoriteDAOImpl();
-    private final VideoDAO videoDAO = new VideoDAOImpl();
+    private FavoriteDAO favoriteDAO = new FavoriteDAOImpl();
+    private VideoDAO videoDAO = new VideoDAOImpl();
+
+    public void setFavoriteDAO(FavoriteDAO favoriteDAO) {
+        this.favoriteDAO = favoriteDAO;
+    }
+
+    public void setVideoDAO(VideoDAO videoDAO) {
+        this.videoDAO = videoDAO;
+    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

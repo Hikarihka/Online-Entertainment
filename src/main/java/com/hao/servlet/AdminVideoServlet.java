@@ -18,7 +18,11 @@ import java.util.List;
 
 @WebServlet("/admin/video")
 public class AdminVideoServlet extends HttpServlet {
-    private final VideoDAO videoDAO = new VideoDAOImpl();
+    private VideoDAO videoDAO = new VideoDAOImpl();
+
+    public void setVideoDAO(VideoDAO videoDAO) {
+        this.videoDAO = videoDAO;
+    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

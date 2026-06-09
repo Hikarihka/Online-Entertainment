@@ -18,7 +18,11 @@ import java.util.List;
 
 @WebServlet("/admin/user")
 public class AdminUserServlet extends HttpServlet {
-    private final UserDAO userDAO = new UserDAOImpl();
+    private UserDAO userDAO = new UserDAOImpl();
+
+    public void setUserDAO(UserDAO userDAO) {
+        this.userDAO = userDAO;
+    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

@@ -31,10 +31,18 @@ import java.util.Properties;
 
 @WebServlet("/share/send")
 public class ShareServlet extends HttpServlet {
-    private final ShareDAO shareDAO = new ShareDAOImpl();
-    private final VideoDAO videoDAO = new VideoDAOImpl();
+    private ShareDAO shareDAO = new ShareDAOImpl();
+    private VideoDAO videoDAO = new VideoDAOImpl();
     private static final String MAIL_USERNAME = "tranhuuhaovtap5@gmail.com";
     private static final String MAIL_PASSWORD = "hixe eppe zyzb ayrr";
+
+    public void setShareDAO(ShareDAO shareDAO) {
+        this.shareDAO = shareDAO;
+    }
+
+    public void setVideoDAO(VideoDAO videoDAO) {
+        this.videoDAO = videoDAO;
+    }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
@@ -102,7 +110,7 @@ public class ShareServlet extends HttpServlet {
     }
 
     @SneakyThrows
-    private void sendShareMail(HttpServletRequest req, User user, Video video, String emails) throws MessagingException {
+    protected void sendShareMail(HttpServletRequest req, User user, Video video, String emails) throws MessagingException {
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.starttls.enable", "true");

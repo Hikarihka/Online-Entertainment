@@ -52,7 +52,7 @@ public class LoginServletUnitTest {
 
     @Test
     public void testLoginSuccess_redirectsToIndex() throws Exception {
-        System.out.println("[TEST] Login: kiểm tra đăng nhập thành công — kịch bản:\n  - request URI: /login\n  - params: username=user1, password=pass1\nKỳ vọng (expected): gọi userDAO.findByIdIncludeInactive('user1'), lưu user vào session, redirect về /index (non-admin).\nNếu servlet đi sai flow, các verify bên dưới sẽ fail và in stacktrace.");
+        System.out.println("[TEST] TC001 - testLoginSuccess_redirectsToIndex: đăng nhập thành công -> gọi DAO, lưu session, redirect /index.");
         when(request.getParameter("username")).thenReturn("user1");
         when(request.getParameter("password")).thenReturn("pass1");
         when(request.getContextPath()).thenReturn("");
@@ -73,7 +73,7 @@ public class LoginServletUnitTest {
 
     @Test
     public void testLoginFailure_forwardsToLoginWithError() throws Exception {
-        System.out.println("[TEST] Login: kiểm tra đăng nhập thất bại (mật khẩu sai) — kịch bản:\n  - request URI: /login\n  - params: username=user1, password=wrong\nKỳ vọng (expected): gọi userDAO.findByIdIncludeInactive('user1'), detect password mismatch, set request.attribute 'error' với thông báo, set view '/views/customer/login.jsp', và forward tới layout.jsp.");
+        System.out.println("[TEST] TC002 - testLoginFailure_forwardsToLoginWithError: mật khẩu sai -> gọi DAO, set error/view và forward login layout.");
         when(request.getParameter("username")).thenReturn("user1");
         when(request.getParameter("password")).thenReturn("wrong");
         when(request.getRequestDispatcher(anyString())).thenReturn(dispatcher);
@@ -89,6 +89,36 @@ public class LoginServletUnitTest {
         verify(request).setAttribute(eq("error"), anyString());
         verify(request).setAttribute(eq("view"), eq("/views/customer/login.jsp"));
         // Kiểm tra forward tới layout
+        verify(dispatcher).forward(request, response);
+    }
+
+    @Test
+    public void testLoginFailure_whenUsernameBlank_setsErrorAndForwards() throws Exception {
+        System.out.println("[TEST] TC003 - testLoginFailure_whenUsernameBlank_setsErrorAndForwards: username rỗng -> không login được, forward login layout.");
+        when(request.getParameter("username")).thenReturn("   ");
+        when(request.getParameter("password")).thenReturn("any");
+        when(request.getRequestDispatcher(anyString())).thenReturn(dispatcher);
+        when(userDAO.findByIdIncludeInactive("")).thenReturn(null);
+
+        servlet.doPost(request, response);
+
+        verify(userDAO).findByIdIncludeInactive("");
+        verify(request).setAttribute(eq("error"), anyString());
+        verify(dispatcher).forward(request, response);
+    }
+
+    @Test
+    public void testLoginSqlInjectionPayload_failsAndDoesNotBypass() throws Exception {
+        System.out.println("[TEST] TC022 - testLoginSqlInjectionPayload_failsAndDoesNotBypass: payload SQLi không được bypass login.");
+        when(request.getParameter("username")).thenReturn("' OR '1'='1");
+        when(request.getParameter("password")).thenReturn("anything");
+        when(request.getRequestDispatcher(anyString())).thenReturn(dispatcher);
+        when(userDAO.findByIdIncludeInactive("' OR '1'='1")).thenReturn(null);
+
+        servlet.doPost(request, response);
+
+        verify(userDAO).findByIdIncludeInactive("' OR '1'='1");
+        verify(request).setAttribute(eq("error"), anyString());
         verify(dispatcher).forward(request, response);
     }
 }
