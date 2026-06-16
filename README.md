@@ -44,6 +44,14 @@ mvn clean package
 mvn test
 ```
 
+6. Chạy Selenium E2E:
+
+```bash
+mvn test -Dselenium.enabled=true -Dselenium.baseUrl=http://localhost:8080/poly-1.0-SNAPSHOT
+```
+
+Luồng Selenium hiện kiểm tra: đăng ký sinh viên, đăng nhập sinh viên, đăng nhập admin, thêm/sửa/bật tắt video ở trang `admin/video`.
+
 ## Ghi chú quan trọng
 - Thông tin gửi email đang được đặt cứng trong `src/main/java/com/hao/servlet/ShareServlet.java`. Thay bằng biến môi trường hoặc file cấu hình trước khi deploy thực tế.
 - Project dùng Java 24 (cần JDK tương ứng để build).

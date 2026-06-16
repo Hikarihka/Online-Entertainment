@@ -51,7 +51,7 @@ public class LoginServletUnitTest {
     }
 
     @Test
-    public void testLoginSuccess_redirectsToIndex() throws Exception {
+    public void TC001_testLoginSuccess_redirectsToIndex() throws Exception {
         System.out.println("[TEST] TC001 - testLoginSuccess_redirectsToIndex: đăng nhập thành công -> gọi DAO, lưu session, redirect /index.");
         when(request.getParameter("username")).thenReturn("user1");
         when(request.getParameter("password")).thenReturn("pass1");
@@ -72,7 +72,7 @@ public class LoginServletUnitTest {
     }
 
     @Test
-    public void testLoginFailure_forwardsToLoginWithError() throws Exception {
+    public void TC002_testLoginFailure_forwardsToLoginWithError() throws Exception {
         System.out.println("[TEST] TC002 - testLoginFailure_forwardsToLoginWithError: mật khẩu sai -> gọi DAO, set error/view và forward login layout.");
         when(request.getParameter("username")).thenReturn("user1");
         when(request.getParameter("password")).thenReturn("wrong");
@@ -93,7 +93,7 @@ public class LoginServletUnitTest {
     }
 
     @Test
-    public void testLoginFailure_whenUsernameBlank_setsErrorAndForwards() throws Exception {
+    public void TC003_testLoginFailure_whenUsernameBlank_setsErrorAndForwards() throws Exception {
         System.out.println("[TEST] TC003 - testLoginFailure_whenUsernameBlank_setsErrorAndForwards: username rỗng -> không login được, forward login layout.");
         when(request.getParameter("username")).thenReturn("   ");
         when(request.getParameter("password")).thenReturn("any");
@@ -108,7 +108,7 @@ public class LoginServletUnitTest {
     }
 
     @Test
-    public void testLoginSqlInjectionPayload_failsAndDoesNotBypass() throws Exception {
+    public void TC022_testLoginSqlInjectionPayload_failsAndDoesNotBypass() throws Exception {
         System.out.println("[TEST] TC022 - testLoginSqlInjectionPayload_failsAndDoesNotBypass: payload SQLi không được bypass login.");
         when(request.getParameter("username")).thenReturn("' OR '1'='1");
         when(request.getParameter("password")).thenReturn("anything");

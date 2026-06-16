@@ -133,6 +133,7 @@ public class LoginServlet extends HttpServlet {
             newUser.setFullname(fullname);
             newUser.setEmail(email);
             newUser.setAdmin(Boolean.FALSE);
+            newUser.setActive(Boolean.TRUE);
             userDAO.create(newUser);
 
             resp.sendRedirect(req.getContextPath() + "/login?message=" + url("Đăng ký thành công, vui lòng đăng nhập."));
